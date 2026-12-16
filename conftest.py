@@ -2,6 +2,7 @@ import os
 import pytest
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
+from selenium.webdriver.chrome.service import Service
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from locators.locators import *
@@ -14,20 +15,14 @@ EXISTING_PASSWORD = "Qwerty123"
 @pytest.fixture(scope="function")
 def driver():
     options = Options()
-
-    # Если запускаете в GitHub Codespaces (Linux, headless):
-    if os.path.exists("/usr/bin/google-chrome-stable"):
-        options.binary_location = "/usr/bin/google-chrome-stable"
-    elif os.path.exists("/usr/bin/chromium"):
-        options.binary_location = "/usr/bin/chromium"
-
+    options.binary_location = "/usr/bin/google-chrome-stable"
     options.add_argument("--headless=new")
     options.add_argument("--no-sandbox")
     options.add_argument("--disable-dev-shm-usage")
     options.add_argument("--disable-gpu")
-    options.add_argument("--window-size=1920,1080")
 
-    driver = webdriver.Chrome(options=options)
+    service = Service(log_output="chromedriver.log")
+    driver = webdriver.Chrome(service=service, options=options)
     yield driver
     driver.quit()
 
