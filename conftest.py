@@ -1,3 +1,4 @@
+import os
 import pytest
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
@@ -13,10 +14,11 @@ EXISTING_PASSWORD = "Qwerty123"
 @pytest.fixture(scope="function")
 def driver():
     options = Options()
-    options.binary_location = "/usr/bin/chromium-browser"  # путь к Chromium в Codespaces
-    options.add_argument("--headless=new")                 # без графического интерфейса
-    options.add_argument("--no-sandbox")                   # обязательно для контейнеров
-    options.add_argument("--disable-dev-shm-usage")        # решает проблемы с памятью
+    if os.path.exists("/usr/bin/chromium-browser"):
+        options.binary_location = "/usr/bin/chromium-browser"
+    options.add_argument("--headless=new")
+    options.add_argument("--no-sandbox")
+    options.add_argument("--disable-dev-shm-usage")
     options.add_argument("--window-size=1920,1080")
 
     driver = webdriver.Chrome(options=options)
@@ -34,4 +36,3 @@ def logged_in_driver(driver):
     driver.find_element(*LOGIN_BUTTON).click()
     WebDriverWait(driver, 10).until(EC.visibility_of_element_located(USER_AVATAR))
     yield driver
-    driver.quit()
