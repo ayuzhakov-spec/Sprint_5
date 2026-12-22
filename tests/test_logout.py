@@ -8,7 +8,6 @@ from utils import safe_click
 class TestLogout:
 
     def test_logout_success(self, driver):
-        # Авторизация
         driver.get(BASE_URL)
         safe_click(driver, LOGIN_REG_BUTTON)
         WebDriverWait(driver, 10).until(EC.visibility_of_element_located(EMAIL_INPUT)).send_keys(EXISTING_EMAIL)
@@ -16,10 +15,8 @@ class TestLogout:
         safe_click(driver, LOGIN_BUTTON)
         WebDriverWait(driver, 10).until(EC.visibility_of_element_located(USER_AVATAR))
 
-        # Логаут
         safe_click(driver, LOGOUT_BUTTON)
 
-        # Проверка: аватар и имя исчезли, появилась кнопка «Вход и регистрация»
         WebDriverWait(driver, 10).until(EC.visibility_of_element_located(LOGIN_REG_BUTTON))
         assert not driver.find_elements(*USER_AVATAR), "Аватар не должен отображаться после логаута"
         assert not driver.find_elements(*USER_NAME), "Имя не должно отображаться после логаута"
