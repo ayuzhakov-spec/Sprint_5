@@ -14,7 +14,7 @@ def driver():
     options = Options()
 
     # Явный путь к chromedriver.exe (Windows)
-    chromedriver_path = r"C:\Program Files\chromedriver\chromedriver.exe"
+    chromedriver_path = r"C:\Program Files\chromedriver\chromedriver-win64\chromedriver.exe""
 
     # Если файл есть — используем его; иначе пусть Selenium попробует сам
     if os.path.exists(chromedriver_path):
