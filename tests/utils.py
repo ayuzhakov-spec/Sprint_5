@@ -4,7 +4,7 @@ from selenium.webdriver.support import expected_conditions as EC
 
 
 def safe_click(driver, locator, timeout=10):
-    element = WebDriverWait(driver, timeout).until(EC.element_to_be_clickable(locator))
+    element = WebDriverWait(driver, timeout).until(EC.presence_of_element_located(locator))
     driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", element)
     try:
         element.click()
