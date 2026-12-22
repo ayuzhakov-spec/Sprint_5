@@ -1,3 +1,4 @@
+from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from locators.locators import *
@@ -10,12 +11,16 @@ class TestLogin:
     def test_login_success(self, driver):
         driver.get(BASE_URL)
 
+        # Ждём, пока React отрисует приложение
+        WebDriverWait(driver, 15).until(
+            EC.presence_of_element_located((By.CSS_SELECTOR, "#root > div"))
+        )
+
         # --- ОТЛАДКА ---
         print("URL:", driver.current_url)
         print("TITLE:", driver.title)
         print("PAGE SOURCE LENGTH:", len(driver.page_source))
         driver.save_screenshot("debug_login.png")
-        # Проверим, есть ли кнопка в DOM
         buttons = driver.find_elements(*LOGIN_REG_BUTTON)
         print("LOGIN_REG_BUTTON found:", len(buttons))
         if buttons:
