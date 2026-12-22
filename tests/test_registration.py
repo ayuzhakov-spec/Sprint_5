@@ -20,7 +20,6 @@ class TestRegistration:
         driver.get(BASE_URL)
         safe_click(driver, LOGIN_REG_BUTTON)
         safe_click(driver, NO_ACCOUNT_BUTTON)
-
         WebDriverWait(driver, 10).until(EC.visibility_of_element_located(EMAIL_INPUT))
 
         email = generate_email()
@@ -37,7 +36,6 @@ class TestRegistration:
         driver.get(BASE_URL)
         safe_click(driver, LOGIN_REG_BUTTON)
         safe_click(driver, NO_ACCOUNT_BUTTON)
-
         WebDriverWait(driver, 10).until(EC.visibility_of_element_located(EMAIL_INPUT))
 
         driver.find_element(*EMAIL_INPUT).send_keys("invalid_email")
@@ -53,7 +51,6 @@ class TestRegistration:
         driver.get(BASE_URL)
         safe_click(driver, LOGIN_REG_BUTTON)
         safe_click(driver, NO_ACCOUNT_BUTTON)
-
         WebDriverWait(driver, 10).until(EC.visibility_of_element_located(EMAIL_INPUT))
 
         driver.find_element(*EMAIL_INPUT).send_keys(EXISTING_EMAIL)
