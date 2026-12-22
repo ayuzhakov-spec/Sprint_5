@@ -48,6 +48,14 @@ class TestRegistration:
         driver.find_element(*EMAIL_INPUT).send_keys("invalid_email")
         driver.find_element(*PASSWORD_INPUT).send_keys(PASSWORD)
         driver.find_element(*REPEAT_PASSWORD_INPUT).send_keys(PASSWORD)
+
+        # --- ОТЛАДКА ---
+        btn = driver.find_element(*CREATE_ACCOUNT_BUTTON)
+        print("CREATE_ACCOUNT_BUTTON displayed:", btn.is_displayed())
+        print("CREATE_ACCOUNT_BUTTON enabled:", btn.is_enabled())
+        driver.save_screenshot("debug_reg_invalid.png")
+        # ----------------
+
         safe_click(driver, CREATE_ACCOUNT_BUTTON)
 
         WebDriverWait(driver, 10).until(EC.visibility_of_element_located(ERROR_MESSAGE))
