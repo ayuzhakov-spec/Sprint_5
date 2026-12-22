@@ -60,6 +60,6 @@ class TestAdvertisement:
         # Перейти в профиль
         safe_click(driver, USER_AVATAR)
 
-        # Проверить, что объявление отображается в «Мои объявления»
+        # Проверить, что объявление отображается в «Моих объявлениях»
         my_ads = WebDriverWait(driver, 10).until(EC.visibility_of_element_located(MY_ADS_BLOCK))
         assert ad_title in my_ads.text
