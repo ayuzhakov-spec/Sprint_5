@@ -9,10 +9,10 @@ class TestLogin:
 
     def test_login_success(self, driver):
         driver.get(BASE_URL)
-        WebDriverWait(driver, 10).until(EC.element_to_be_clickable(LOGIN_REG_BUTTON)).click()
+        safe_click(driver, LOGIN_REG_BUTTON)
         WebDriverWait(driver, 10).until(EC.visibility_of_element_located(EMAIL_INPUT)).send_keys(EXISTING_EMAIL)
         driver.find_element(*PASSWORD_INPUT).send_keys(EXISTING_PASSWORD)
-        driver.find_element(*LOGIN_BUTTON).click()
+        safe_click(driver, LOGIN_BUTTON)
 
         WebDriverWait(driver, 10).until(EC.visibility_of_element_located(USER_AVATAR))
         assert driver.find_element(*USER_NAME).is_displayed()
