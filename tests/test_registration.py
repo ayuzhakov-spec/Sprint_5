@@ -21,13 +21,14 @@ class TestRegistration:
         safe_click(driver, LOGIN_REG_BUTTON)
         safe_click(driver, NO_ACCOUNT_BUTTON)
 
+        WebDriverWait(driver, 10).until(EC.visibility_of_element_located(EMAIL_INPUT))
+
         email = generate_email()
         driver.find_element(*EMAIL_INPUT).send_keys(email)
         driver.find_element(*PASSWORD_INPUT).send_keys(PASSWORD)
         driver.find_element(*REPEAT_PASSWORD_INPUT).send_keys(PASSWORD)
         safe_click(driver, CREATE_ACCOUNT_BUTTON)
 
-        # Проверка: переход на главную, аватар и имя User
         WebDriverWait(driver, 10).until(EC.visibility_of_element_located(USER_AVATAR))
         assert driver.find_element(*USER_NAME).is_displayed(), "Имя пользователя не отображается"
         assert driver.find_element(*PLACE_AD_BUTTON).is_displayed()
@@ -36,6 +37,8 @@ class TestRegistration:
         driver.get(BASE_URL)
         safe_click(driver, LOGIN_REG_BUTTON)
         safe_click(driver, NO_ACCOUNT_BUTTON)
+
+        WebDriverWait(driver, 10).until(EC.visibility_of_element_located(EMAIL_INPUT))
 
         driver.find_element(*EMAIL_INPUT).send_keys("invalid_email")
         driver.find_element(*PASSWORD_INPUT).send_keys(PASSWORD)
@@ -50,6 +53,8 @@ class TestRegistration:
         driver.get(BASE_URL)
         safe_click(driver, LOGIN_REG_BUTTON)
         safe_click(driver, NO_ACCOUNT_BUTTON)
+
+        WebDriverWait(driver, 10).until(EC.visibility_of_element_located(EMAIL_INPUT))
 
         driver.find_element(*EMAIL_INPUT).send_keys(EXISTING_EMAIL)
         driver.find_element(*PASSWORD_INPUT).send_keys(PASSWORD)
