@@ -9,6 +9,21 @@ class TestLogin:
 
     def test_login_success(self, driver):
         driver.get(BASE_URL)
+
+        # --- ОТЛАДКА ---
+        print("URL:", driver.current_url)
+        print("TITLE:", driver.title)
+        print("PAGE SOURCE LENGTH:", len(driver.page_source))
+        driver.save_screenshot("debug_login.png")
+        # Проверим, есть ли кнопка в DOM
+        buttons = driver.find_elements(*LOGIN_REG_BUTTON)
+        print("LOGIN_REG_BUTTON found:", len(buttons))
+        if buttons:
+            print("Button text:", buttons[0].text)
+            print("Button displayed:", buttons[0].is_displayed())
+            print("Button enabled:", buttons[0].is_enabled())
+        # ----------------
+
         safe_click(driver, LOGIN_REG_BUTTON)
         WebDriverWait(driver, 10).until(EC.visibility_of_element_located(EMAIL_INPUT)).send_keys(EXISTING_EMAIL)
         driver.find_element(*PASSWORD_INPUT).send_keys(EXISTING_PASSWORD)
