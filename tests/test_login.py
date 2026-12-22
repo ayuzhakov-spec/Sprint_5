@@ -19,12 +19,15 @@ class TestLogin:
         driver.find_element(*PASSWORD_INPUT).send_keys(EXISTING_PASSWORD)
         safe_click(driver, LOGIN_BUTTON)
 
-        # --- ОТЛАДКА ---
-        print("URL after login:", driver.current_url)
-        print("USER_AVATAR found:", len(driver.find_elements(*USER_AVATAR)))
-        print("USER_NAME found:", len(driver.find_elements(*USER_NAME)))
+        # --- ОТЛАДКА В ФАЙЛ ---
+        with open("debug_login_info.txt", "w", encoding="utf-8") as f:
+            f.write(f"URL: {driver.current_url}\n")
+            f.write(f"USER_AVATAR found: {len(driver.find_elements(*USER_AVATAR))}\n")
+            f.write(f"USER_NAME found: {len(driver.find_elements(*USER_NAME))}\n")
+            f.write(f"PLACE_AD_BUTTON found: {len(driver.find_elements(*PLACE_AD_BUTTON))}\n")
+            f.write(f"ERROR_MESSAGE found: {len(driver.find_elements(*ERROR_MESSAGE))}\n")
         driver.save_screenshot("debug_login_after.png")
-        # ----------------
+        # ------------------------
 
         WebDriverWait(driver, 10).until(EC.visibility_of_element_located(USER_AVATAR))
         assert driver.find_element(*USER_NAME).is_displayed()
