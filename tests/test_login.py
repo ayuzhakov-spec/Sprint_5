@@ -19,6 +19,13 @@ class TestLogin:
         driver.find_element(*PASSWORD_INPUT).send_keys(EXISTING_PASSWORD)
         safe_click(driver, LOGIN_BUTTON)
 
+        # --- ОТЛАДКА ---
+        print("URL after login:", driver.current_url)
+        print("USER_AVATAR found:", len(driver.find_elements(*USER_AVATAR)))
+        print("USER_NAME found:", len(driver.find_elements(*USER_NAME)))
+        driver.save_screenshot("debug_login_after.png")
+        # ----------------
+
         WebDriverWait(driver, 10).until(EC.visibility_of_element_located(USER_AVATAR))
         assert driver.find_element(*USER_NAME).is_displayed()
         assert driver.find_element(*PLACE_AD_BUTTON).is_displayed()
