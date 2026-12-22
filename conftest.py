@@ -13,20 +13,22 @@ from tests.config import BASE_URL, EXISTING_EMAIL, EXISTING_PASSWORD
 def driver():
     options = Options()
 
-    # Путь к установленному Chrome (codespaces / Linux)
-    if os.path.exists("/usr/bin/google-chrome-stable"):
-        options.binary_location = "/usr/bin/google-chrome-stable"
-    elif os.path.exists("/usr/bin/chromium"):
-        options.binary_location = "/usr/bin/chromium"
+    # Явный путь к chromedriver.exe (Windows)
+    chromedriver_path = r"C:\Program Files\chromedriver\chromedriver.exe"
 
-    # Флаги для запуска без графического интерфейса (Codespaces)
+    # Если файл есть — используем его; иначе пусть Selenium попробует сам
+    if os.path.exists(chromedriver_path):
+        service = Service(executable_path=chromedriver_path)
+    else:
+        service = Service()
+
+    # Флаги для запуска (можно оставить)
     options.add_argument("--headless=new")
     options.add_argument("--no-sandbox")
     options.add_argument("--disable-dev-shm-usage")
     options.add_argument("--disable-gpu")
     options.add_argument("--window-size=1920,1080")
 
-    service = Service(log_output="chromedriver.log")
     driver = webdriver.Chrome(service=service, options=options)
     yield driver
     driver.quit()
