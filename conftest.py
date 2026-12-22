@@ -15,7 +15,6 @@ from tests.utils import safe_click
 def driver():
     options = Options()
 
-    # Явный путь к chromedriver.exe (Windows)
     chromedriver_path = r"C:\Program Files\chromedriver\chromedriver-win64\chromedriver.exe"
     if os.path.exists(chromedriver_path):
         service = Service(executable_path=chromedriver_path)
