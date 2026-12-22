@@ -1,6 +1,7 @@
 import time
 import random
 import string
+from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from locators.locators import *
@@ -18,6 +19,9 @@ class TestRegistration:
 
     def test_registration_success(self, driver):
         driver.get(BASE_URL)
+        WebDriverWait(driver, 15).until(
+            EC.presence_of_element_located((By.CSS_SELECTOR, "#root > div"))
+        )
         safe_click(driver, LOGIN_REG_BUTTON)
         safe_click(driver, NO_ACCOUNT_BUTTON)
         WebDriverWait(driver, 10).until(EC.visibility_of_element_located(EMAIL_INPUT))
@@ -34,6 +38,9 @@ class TestRegistration:
 
     def test_registration_invalid_email(self, driver):
         driver.get(BASE_URL)
+        WebDriverWait(driver, 15).until(
+            EC.presence_of_element_located((By.CSS_SELECTOR, "#root > div"))
+        )
         safe_click(driver, LOGIN_REG_BUTTON)
         safe_click(driver, NO_ACCOUNT_BUTTON)
         WebDriverWait(driver, 10).until(EC.visibility_of_element_located(EMAIL_INPUT))
@@ -49,6 +56,9 @@ class TestRegistration:
 
     def test_registration_existing_user(self, driver):
         driver.get(BASE_URL)
+        WebDriverWait(driver, 15).until(
+            EC.presence_of_element_located((By.CSS_SELECTOR, "#root > div"))
+        )
         safe_click(driver, LOGIN_REG_BUTTON)
         safe_click(driver, NO_ACCOUNT_BUTTON)
         WebDriverWait(driver, 10).until(EC.visibility_of_element_located(EMAIL_INPUT))
