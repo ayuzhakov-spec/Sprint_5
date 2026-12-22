@@ -37,29 +37,21 @@ class TestAdvertisement:
         driver.find_element(*AD_DESCRIPTION_INPUT).send_keys("Описание тестового объявления")
         driver.find_element(*AD_PRICE_INPUT).send_keys("1000")
 
-        # Категория — клик по dropdown и выбор «Авто»
         category_dropdown = driver.find_element(*DROPDOWN_CONTAINER)
         category_dropdown.find_element(*DROPDOWN_BTN).click()
         WebDriverWait(driver, 5).until(
             EC.element_to_be_clickable(DROPDOWN_OPTION_BY_TEXT("Авто"))
         ).click()
 
-        # Город — клик по dropdown и выбор «Москва»
         city_dropdown = driver.find_elements(*DROPDOWN_CONTAINER)[1]
         city_dropdown.find_element(*DROPDOWN_BTN).click()
         WebDriverWait(driver, 5).until(
             EC.element_to_be_clickable(DROPDOWN_OPTION_BY_TEXT("Москва"))
         ).click()
 
-        # Radio «Новый»
         driver.find_element(*CONDITION_NEW).click()
-
-        # Опубликовать
         safe_click(driver, PUBLISH_BUTTON)
-
-        # Перейти в профиль
         safe_click(driver, USER_AVATAR)
 
-        # Проверить, что объявление отображается в «Моих объявлениях»
         my_ads = WebDriverWait(driver, 10).until(EC.visibility_of_element_located(MY_ADS_BLOCK))
         assert ad_title in my_ads.text
