@@ -5,7 +5,7 @@ from selenium.webdriver.common.by import By
 
 
 def safe_click(driver, locator, timeout=10):
-    # Ждём, пока модальное окно исчезнет (если оно есть на странице)
+    # Ждём исчезновения модального окна, если оно есть
     try:
         WebDriverWait(driver, 5).until(
             EC.invisibility_of_element_located((By.CSS_SELECTOR, ".HomePage_modal__z5dU8"))
