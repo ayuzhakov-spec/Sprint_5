@@ -18,14 +18,14 @@ class TestRegistration:
 
     def test_registration_success(self, driver):
         driver.get(BASE_URL)
-        WebDriverWait(driver, 10).until(EC.element_to_be_clickable(LOGIN_REG_BUTTON)).click()
-        WebDriverWait(driver, 10).until(EC.element_to_be_clickable(NO_ACCOUNT_BUTTON)).click()
+        safe_click(driver, LOGIN_REG_BUTTON)
+        safe_click(driver, NO_ACCOUNT_BUTTON)
 
         email = generate_email()
         driver.find_element(*EMAIL_INPUT).send_keys(email)
         driver.find_element(*PASSWORD_INPUT).send_keys(PASSWORD)
         driver.find_element(*REPEAT_PASSWORD_INPUT).send_keys(PASSWORD)
-        driver.find_element(*CREATE_ACCOUNT_BUTTON).click()
+        safe_click(driver, CREATE_ACCOUNT_BUTTON)
 
         # Проверка: переход на главную, аватар и имя User
         WebDriverWait(driver, 10).until(EC.visibility_of_element_located(USER_AVATAR))
@@ -34,13 +34,13 @@ class TestRegistration:
 
     def test_registration_invalid_email(self, driver):
         driver.get(BASE_URL)
-        WebDriverWait(driver, 10).until(EC.element_to_be_clickable(LOGIN_REG_BUTTON)).click()
-        WebDriverWait(driver, 10).until(EC.element_to_be_clickable(NO_ACCOUNT_BUTTON)).click()
+        safe_click(driver, LOGIN_REG_BUTTON)
+        safe_click(driver, NO_ACCOUNT_BUTTON)
 
         driver.find_element(*EMAIL_INPUT).send_keys("invalid_email")
         driver.find_element(*PASSWORD_INPUT).send_keys(PASSWORD)
         driver.find_element(*REPEAT_PASSWORD_INPUT).send_keys(PASSWORD)
-        driver.find_element(*CREATE_ACCOUNT_BUTTON).click()
+        safe_click(driver, CREATE_ACCOUNT_BUTTON)
 
         WebDriverWait(driver, 10).until(EC.visibility_of_element_located(ERROR_MESSAGE))
         assert driver.find_element(*ERROR_MESSAGE).text == "Ошибка"
@@ -48,13 +48,13 @@ class TestRegistration:
 
     def test_registration_existing_user(self, driver):
         driver.get(BASE_URL)
-        WebDriverWait(driver, 10).until(EC.element_to_be_clickable(LOGIN_REG_BUTTON)).click()
-        WebDriverWait(driver, 10).until(EC.element_to_be_clickable(NO_ACCOUNT_BUTTON)).click()
+        safe_click(driver, LOGIN_REG_BUTTON)
+        safe_click(driver, NO_ACCOUNT_BUTTON)
 
         driver.find_element(*EMAIL_INPUT).send_keys(EXISTING_EMAIL)
         driver.find_element(*PASSWORD_INPUT).send_keys(PASSWORD)
         driver.find_element(*REPEAT_PASSWORD_INPUT).send_keys(PASSWORD)
-        driver.find_element(*CREATE_ACCOUNT_BUTTON).click()
+        safe_click(driver, CREATE_ACCOUNT_BUTTON)
 
         WebDriverWait(driver, 10).until(EC.visibility_of_element_located(ERROR_MESSAGE))
         assert driver.find_element(*ERROR_MESSAGE).text == "Ошибка"
