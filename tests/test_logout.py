@@ -1,3 +1,4 @@
+from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from locators.locators import *
@@ -9,6 +10,10 @@ class TestLogout:
 
     def test_logout_success(self, driver):
         driver.get(BASE_URL)
+        WebDriverWait(driver, 15).until(
+            EC.presence_of_element_located((By.CSS_SELECTOR, "#root > div"))
+        )
+
         safe_click(driver, LOGIN_REG_BUTTON)
         WebDriverWait(driver, 10).until(EC.visibility_of_element_located(EMAIL_INPUT)).send_keys(EXISTING_EMAIL)
         driver.find_element(*PASSWORD_INPUT).send_keys(EXISTING_PASSWORD)
