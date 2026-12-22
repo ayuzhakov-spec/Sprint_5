@@ -2,6 +2,7 @@ from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from locators.locators import *
 from config import BASE_URL, EXISTING_EMAIL, EXISTING_PASSWORD
+from utils import safe_click
 
 
 class TestLogin:
