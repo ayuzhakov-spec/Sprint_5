@@ -6,17 +6,14 @@ from selenium.webdriver.chrome.service import Service
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from locators.locators import *
-
-BASE_URL = "https://qa-desk.education-services.ru/"
-EXISTING_EMAIL = "really.95@bk.ru"
-EXISTING_PASSWORD = "Qwerty123"
+from tests.config import BASE_URL, EXISTING_EMAIL, EXISTING_PASSWORD
 
 
 @pytest.fixture(scope="function")
 def driver():
     options = Options()
 
-    # Путь к установленному Chrome (Codespaces / Linux)
+    # Путь к установленному Chrome (codespaces / Linux)
     if os.path.exists("/usr/bin/google-chrome-stable"):
         options.binary_location = "/usr/bin/google-chrome-stable"
     elif os.path.exists("/usr/bin/chromium"):
