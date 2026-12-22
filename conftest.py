@@ -14,20 +14,22 @@ def driver():
     options = Options()
 
     # Явный путь к chromedriver.exe (Windows)
-    chromedriver_path = r"C:\Program Files\chromedriver\chromedriver-win64\chromedriver.exe""
+    chromedriver_path = r"C:\Program Files\chromedriver\chromedriver-win64\chromedriver.exe"
 
-    # Если файл есть — используем его; иначе пусть Selenium попробует сам
     if os.path.exists(chromedriver_path):
         service = Service(executable_path=chromedriver_path)
     else:
         service = Service()
 
-    # Флаги для запуска (можно оставить)
+    # Ключевые параметры для стабильного запуска
     options.add_argument("--headless=new")
     options.add_argument("--no-sandbox")
     options.add_argument("--disable-dev-shm-usage")
     options.add_argument("--disable-gpu")
     options.add_argument("--window-size=1920,1080")
+    options.add_argument("--remote-debugging-port=9222")
+    options.add_argument("--user-data-dir=C:\\temp\\selenium_chrome_profile")
+    options.add_argument("--start-maximized")
 
     driver = webdriver.Chrome(service=service, options=options)
     yield driver
