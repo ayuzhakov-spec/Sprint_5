@@ -16,13 +16,12 @@ def driver():
 
     # Явный путь к chromedriver.exe (Windows)
     chromedriver_path = r"C:\Program Files\chromedriver\chromedriver-win64\chromedriver.exe"
-
     if os.path.exists(chromedriver_path):
         service = Service(executable_path=chromedriver_path)
     else:
         service = Service()
 
-    # Ключевые параметры для стабильного запуска
+    # Флаги для стабильного запуска на Windows
     options.add_argument("--headless=new")
     options.add_argument("--no-sandbox")
     options.add_argument("--disable-dev-shm-usage")
