@@ -31,8 +31,8 @@ ERROR_MESSAGE = (By.XPATH, "//*[contains(text(), 'Ошибка')]")
 ERROR_INPUT_WRAPPER = (By.CSS_SELECTOR, "div[class*='inputError']")
 
 # --- Шапка после входа ---
-USER_AVATAR = (By.CSS_SELECTOR, "button.circleSmall")
-USER_NAME = (By.CSS_SELECTOR, "div.columnsSmall h3")
+USER_AVATAR = (By.XPATH, "//button[contains(., 'Выйти')]")
+USER_NAME = (By.XPATH, "//*[contains(text(), 'User.')]")
 LOGOUT_BUTTON = (By.XPATH, "//button[contains(., 'Выйти')]")
 
 # --- Профиль ---
