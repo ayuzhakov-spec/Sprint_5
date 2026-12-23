@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+
+# Виртуальные окружения
+.venv/
+venv/
+env/
+ENV/
+
+# pytest
+.pytest_cache/
+
+# IDE и редакторы
+.idea/
+.vscode/
+*.iml
+
+# Логи и временные файлы
+*.log
+*.tmp
+*.bak
+
+# Операционные системы
+.DS_Store
+Thumbs.db
+
+# Драйверы браузеров (если окажутся в проекте)
+chromedriver
+chromedriver.exe
+geckodriver
+geckodriver.exe
+
+# Отчёты и артефакты тестирования
+report.html
+allure-results/
+screenshots/
