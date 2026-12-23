@@ -18,16 +18,15 @@ MODAL_TITLE = (By.CSS_SELECTOR, "div.popup_titleRow__M7tgg h1")
 MODAL_CLOSE_BTN = (By.CSS_SELECTOR, "button.popup_XBtn__uEwob")
 
 # --- Поля формы входа/регистрации ---
-EMAIL_INPUT = (By.CSS_SELECTOR, "input[name='email']")
-PASSWORD_INPUT = (By.CSS_SELECTOR, "input[name='password']")
-REPEAT_PASSWORD_INPUT = (By.CSS_SELECTOR, "input[name='submitPassword']")
-LOGIN_BUTTON = (By.CSS_SELECTOR, "button[type='submit']")
+EMAIL_INPUT = (By.CSS_SELECTOR, "input[placeholder='Введите Email']")
+PASSWORD_INPUT = (By.CSS_SELECTOR, "input[placeholder='Пароль']")
+REPEAT_PASSWORD_INPUT = (By.CSS_SELECTOR, "input[placeholder='Повторите пароль']")
+LOGIN_BUTTON = (By.XPATH, "//button[contains(., 'Войти')]")
 NO_ACCOUNT_BUTTON = (By.XPATH, "//button[contains(., 'Нет аккаунта')]")
 CREATE_ACCOUNT_BUTTON = (By.XPATH, "//button[contains(., 'Создать аккаунт')]")
 ALREADY_HAVE_ACCOUNT_BUTTON = (By.XPATH, "//button[contains(., 'Уже есть аккаунт')]")
 
 # --- Ошибки ---
-# Ищем по тексту "Ошибка", так как хэш-классы в React могут меняться
 ERROR_MESSAGE = (By.XPATH, "//*[contains(text(), 'Ошибка')]")
 ERROR_INPUT_WRAPPER = (By.CSS_SELECTOR, "div[class*='inputError']")
 
